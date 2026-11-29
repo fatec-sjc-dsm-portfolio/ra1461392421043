@@ -61,14 +61,6 @@ const pt = {
     answering: 'respondendo…',
     done: '3 recomendações',
   },
-  detect: {
-    aria: 'Animação: um modelo YOLOv8 nano detecta monstros em um mapa visto de cima, desenhando uma caixa com a confiança em cada um e ignorando o personagem do jogador',
-    head: 'yolov8n · tempo real',
-    label: 'monstro',
-    loading: 'carregando modelo…',
-    running: 'detectando…',
-    done: 'monstros detectados',
-  },
   evals: {
     aria: 'Animação: o AutoEval roda uma suíte de seis testes contra um assistente de estudos, desenha o caminho de cada requisição pelo código e um LLM juiz dá a nota; o teste fora do escopo falha no agente',
     head: 'suíte · assistente de estudos',
@@ -197,14 +189,6 @@ const en: Strings = {
     thinking: 'reasoning…',
     answering: 'answering…',
     done: '3 recommendations',
-  },
-  detect: {
-    aria: "Animation: a YOLOv8 nano model detects monsters on a top-down map, drawing a box with its confidence around each one and ignoring the player's character",
-    head: 'yolov8n · real time',
-    label: 'monster',
-    loading: 'loading model…',
-    running: 'detecting…',
-    done: 'monsters detected',
   },
   evals: {
     aria: 'Animation: AutoEval runs a six-test suite against a study assistant, draws each request\'s path through the code and an LLM judge scores it; the off-topic test fails at the agent',

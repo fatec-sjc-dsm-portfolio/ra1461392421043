@@ -42,7 +42,7 @@ export interface Project {
   metrics?: ProjectMetric[];
   metricsNote?: string;
   /** Which animated demo the frontend shows for a featured project */
-  demo?: 'extraction' | 'trace' | 'chat' | 'evals' | 'detect';
+  demo?: 'extraction' | 'trace' | 'chat' | 'evals';
 }
 
 /** Fields that have an English version in projects.en.ts */

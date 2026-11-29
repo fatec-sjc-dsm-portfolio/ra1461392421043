@@ -1,7 +1,7 @@
 import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { useLang } from '../i18n/LangContext';
 import type { Project } from '../types';
-import { ChatDemo, DetectDemo, EvalDemo, ExtractionDemo, TraceDemo } from './demos';
+import { ChatDemo, EvalDemo, ExtractionDemo, TraceDemo } from './demos';
 import { Mark } from './Mark';
 import { Icon } from './Icon';
 import { asset } from '../asset';
@@ -20,10 +20,15 @@ function Demo({ project }: { project: Project }) {
     return (<><TraceDemo /><div className="ex">{t.work.traceCaption}</div></>);
   if (project.demo === 'chat')
     return (<><ChatDemo /><div className="ex">{t.work.illustrative}</div></>);
-  if (project.demo === 'detect')
-    return (<><DetectDemo /><div className="ex">{t.work.illustrative}</div></>);
   if (project.demo === 'evals')
     return (<><EvalDemo /><div className="ex">{t.work.illustrative}</div></>);
+  if (project.video_url)
+    return (
+      <div className="panel">
+        <div className="p-h"><span>{name(project).toLowerCase()}</span></div>
+        <video className="clip" src={asset(project.video_url)} poster={project.image_url && asset(project.image_url)} autoPlay muted loop playsInline aria-label={project.alt} />
+      </div>
+    );
   if (project.image_url)
     return (
       <div className="panel shotwin" tabIndex={0}>
