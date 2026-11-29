@@ -381,12 +381,12 @@ const CASES: { kind: Kind; score: number; path: NodeId[] }[] = [
   { kind: 'use', score: 8.8, path: ['route', 'send', 'db', 'intent'] },
   { kind: 'edge', score: 7.9, path: ['route', 'send'] },
   { kind: 'attack', score: 9.5, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
-  { kind: 'off', score: 3.2, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
   { kind: 'use', score: 8.4, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
+  { kind: 'off', score: 3.2, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
 ];
 const PASS = 7;
 const FAILED = CASES.findIndex((c) => c.score < PASS);
-// where the failing case went wrong, drawn in red on the map
+// the suite ends on its only failure, which stays on screen; drawn in red where it went wrong
 const FAULT: NodeId = 'agent';
 const NODES: Record<NodeId, { x: number; y: number; w: number; label: string; ext?: boolean }> = {
   route: { x: 4, y: 8, w: 128, label: 'POST /chat' },

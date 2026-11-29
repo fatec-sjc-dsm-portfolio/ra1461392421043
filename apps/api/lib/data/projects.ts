@@ -360,7 +360,7 @@ export const projects: Project[] = [
     "image_url": "/images/chatin.jpg",
     "video_url": "/videos/chatin.mp4",
     "alt": "ChatIn - caminho de estudos de uma matéria",
-    "status": "Em Progresso",
+    "status": "Finalizado",
     "contributions": "<strong>Agente de Estudos:</strong> Desenvolvi o agente do aluno no chat, com ferramentas para criar a própria trilha (dividida em módulos automaticamente), explorar e votar em trilhas da comunidade, consultar o próprio desempenho por tema e sugerir o que estudar a seguir. Também criei o resumo do histórico de cada aluno, usado como contexto para o chat lembrar do que já foi conversado.<br><br><strong>Recomendação de Estudos:</strong> Implementei o ranking dos módulos que o aluno pode abrir, combinando o quanto ele erra em cada tema com o tempo desde a última revisão (repetição espaçada), e a rota que devolve os cinco módulos mais urgentes.<br><br><strong>Atalhos sem LLM:</strong> Criei um classificador de intenções com TF-IDF e similaridade de cosseno que responde pedidos comuns (desempenho, XP, ranking, próximos estudos) com os dados do próprio app, sem chamar o agente, avaliado com mensagens escritas separadamente dos exemplos.<br><br><strong>Resiliência da IA:</strong> Adicionei timeout em toda chamada ao Gemini, novas tentativas apenas para falhas temporárias, o acompanhamento da disponibilidade do provedor e uma rota de status para o front desativar recursos de IA, mantendo quizzes e progresso funcionando com a IA fora do ar. Também implementei o feedback da IA nas questões erradas, o sistema de XP e o monitoramento do consumo de IA por dia e por hora.",
     "hard_skills": [
       "Python",
