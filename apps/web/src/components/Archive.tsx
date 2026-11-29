@@ -26,8 +26,8 @@ function excerpt(p: Project, max = 150) {
 }
 
 const CATEGORIES: Category[] = ['all', 'api', 'professional', 'academic', 'personal'];
-/** FATEC API projects, one per semester: GreenTech, ProStock, NectoPoint, SkyTrack, Themis */
-const API_IDS = new Set(['2', '3', '7', '9', '11']);
+/** FATEC API projects, one per semester: GreenTech, ProStock, NectoPoint, SkyTrack, Themis, ChatIn */
+const API_IDS = new Set(['2', '3', '7', '9', '11', '14']);
 const inCategory = (p: Project, c: Category) => c === 'all' || (c === 'api' ? API_IDS.has(p.id) : p.category === c);
 const VIEW_KEY = 'archiveView';
 

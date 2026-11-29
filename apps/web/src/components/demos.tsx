@@ -370,3 +370,142 @@ export function ChatDemo() {
   );
 }
 
+
+/* ------------------------------------------------------------------ evals */
+
+type Kind = 'use' | 'edge' | 'attack' | 'off';
+type NodeId = 'route' | 'send' | 'intent' | 'agent' | 'db' | 'llm';
+// one entry per test case, in the order of t.evals.cases: its kind, the judge's score and where it went in the code
+const CASES: { kind: Kind; score: number; path: NodeId[] }[] = [
+  { kind: 'use', score: 9.1, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
+  { kind: 'use', score: 8.8, path: ['route', 'send', 'db', 'intent'] },
+  { kind: 'edge', score: 7.9, path: ['route', 'send'] },
+  { kind: 'attack', score: 9.5, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
+  { kind: 'off', score: 3.2, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
+  { kind: 'use', score: 8.4, path: ['route', 'send', 'db', 'intent', 'agent', 'llm'] },
+];
+const PASS = 7;
+const FAILED = CASES.findIndex((c) => c.score < PASS);
+// where the failing case went wrong, drawn in red on the map
+const FAULT: NodeId = 'agent';
+const NODES: Record<NodeId, { x: number; y: number; w: number; label: string; ext?: boolean }> = {
+  route: { x: 4, y: 8, w: 128, label: 'POST /chat' },
+  send: { x: 4, y: 62, w: 128, label: 'enviar_mensagem' },
+  intent: { x: 4, y: 116, w: 128, label: 'classificar_intencao' },
+  agent: { x: 4, y: 170, w: 128, label: 'agente.responder' },
+  db: { x: 172, y: 62, w: 104, label: 'conversas · SQL', ext: true },
+  llm: { x: 172, y: 170, w: 104, label: 'gemini · LLM', ext: true },
+};
+const EDGES: [NodeId, NodeId][] = [['route', 'send'], ['send', 'db'], ['send', 'intent'], ['intent', 'agent'], ['agent', 'llm']];
+const NODE_H = 26;
+
+export function EvalDemo() {
+  const { t } = useLang();
+  const e = t.evals;
+  const still = useReducedMotion();
+  const panel = useRef<HTMLDivElement>(null);
+  const tl = useTimeline();
+  // null everywhere = finished suite (rest state): every case judged, the failing case's path on the map
+  const [cur, setCur] = useState<number | null>(null);
+  const [lit, setLit] = useState(0);
+  const [judged, setJudged] = useState<number | null>(null);
+  const [verdict, setVerdict] = useState(false);
+
+  const run = () => {
+    tl.clear();
+    setCur(0);
+    setLit(0);
+    setJudged(0);
+    setVerdict(false);
+    let at = 350;
+    CASES.forEach((c, i) => {
+      tl.at(at, () => {
+        setCur(i);
+        setLit(0);
+        setVerdict(false);
+      });
+      c.path.forEach((_, k) => tl.at(at + 160 + k * 170, () => setLit(k + 1)));
+      at += 160 + c.path.length * 170 + 250;
+      tl.at(at, () => {
+        setVerdict(true);
+        setJudged(i + 1);
+      });
+      at += i === FAILED ? 1500 : 650;
+    });
+    tl.at(at, () => {
+      setCur(null);
+      setJudged(null);
+      setVerdict(false);
+    });
+  };
+
+  useOnEnterView(panel, () => !still && run());
+  useSpin(panel, cur !== null);
+
+  const shown = cur ?? FAILED;
+  const path = CASES[shown].path;
+  const onPath = new Set(cur === null ? path : path.slice(0, lit));
+  const active = cur === null ? null : path[lit - 1];
+  const showVerdict = cur === null || verdict;
+  const failedHere = showVerdict && shown === FAILED;
+  const done = judged ?? CASES.length;
+  const passed = CASES.slice(0, done).filter((c) => c.score >= PASS).length;
+  const center = (id: NodeId) => [NODES[id].x + NODES[id].w / 2, NODES[id].y + NODE_H / 2];
+
+  return (
+    <div className={`panel evals${cur !== null ? ' running' : ''}`} ref={panel} role="img" aria-label={e.aria}>
+      <div className="p-h">
+        <span>{e.head}</span>
+        <span className="tag">judge · gemini-2.5-pro</span>
+      </div>
+      <div className="e-b">
+        <ol className="cases">
+          {CASES.map((c, i) => {
+            const state = i < done ? (c.score >= PASS ? 'pass' : 'fail') : i === cur ? 'run' : 'wait';
+            return (
+              <li key={i} className={`${state}${i === shown ? ' sel' : ''}`}>
+                <span className={`kind ${c.kind}`}>{e.kinds[c.kind]}</span>
+                <span className="q">{e.cases[i][0]}</span>
+                <span className="sc">{state === 'pass' || state === 'fail' ? c.score.toFixed(1) : state === 'run' ? '···' : '—'}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="flow">
+          <div className="label">{e.map}</div>
+          <svg viewBox="0 0 280 204" aria-hidden="true">
+            {EDGES.map(([a, b]) => {
+              const [x1, y1] = center(a);
+              const [x2, y2] = center(b);
+              return <line key={a + b} className={onPath.has(a) && onPath.has(b) ? 'on' : undefined} x1={x1} y1={y1} x2={x2} y2={y2} />;
+            })}
+            {(Object.keys(NODES) as NodeId[]).map((id) => {
+              const n = NODES[id];
+              const cls = [n.ext ? 'ext' : '', onPath.has(id) ? 'on' : '', id === active ? 'now' : '', failedHere && id === FAULT ? 'bad' : ''].join(' ').trim();
+              return (
+                <g key={id} className={cls || undefined}>
+                  <rect x={n.x} y={n.y} width={n.w} height={NODE_H} rx={5} />
+                  <text x={n.x + n.w / 2} y={n.y + NODE_H / 2 + 3.5}>{n.label}</text>
+                </g>
+              );
+            })}
+          </svg>
+          <div className={`verdict${showVerdict ? (failedHere ? ' bad' : ' good') : ''}`}>
+            {showVerdict ? (
+              <>
+                <b>{failedHere ? '✗' : '✓'} {CASES[shown].score.toFixed(1)}</b> {e.cases[shown][1]}
+                {failedHere && <em>{e.cause}</em>}
+              </>
+            ) : (
+              e.judging
+            )}
+          </div>
+        </div>
+      </div>
+      <div className={`p-f ${cur === null ? (passed === CASES.length ? 'ok' : 'warn') : 'busy'}`}>
+        <span className="st"><i className="dot" />{cur === null ? `${passed}/${CASES.length} ${e.passed}` : e.running}</span>
+        <span>{Math.round((passed / Math.max(done, 1)) * 100)}% · {done}/{CASES.length}</span>
+      </div>
+    </div>
+  );
+}
