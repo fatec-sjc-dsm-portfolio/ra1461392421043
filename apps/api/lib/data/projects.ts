@@ -377,5 +377,46 @@ export const projects: Project[] = [
       "<strong>Decisões Medidas:</strong> Em vez de mandar tudo para o LLM, testei abordagens mais simples onde elas bastavam, como o classificador de intenções, e medi a precisão com um conjunto de mensagens separado antes de usar em produção.<br>",
       "<strong>Trabalho em Equipe:</strong> Colaborei com o time em um monorepo com convenções de commits, pull requests e revisão de código, documentando a arquitetura, o modelo de dados e o manual do usuário para quem chega depois.<br>"
     ]
+  },
+  {
+    "id": "15",
+    "category": "personal",
+    "shortTitle": "Detector de monstros de Ragnarok",
+    "kicker": "VISÃO COMPUTACIONAL",
+    "highlight": "featured",
+    "order": 5,
+    "demo": "detect",
+    "stack": ["Python", "YOLOv8", "Roboflow", "Google Colab"],
+    "summary": "Um YOLOv8 nano treinado para reconhecer monstros de Ragnarok Online em tempo real. Montei o dataset do zero, com mais de 100 capturas do jogo anotadas à mão no Roboflow, e treinei o modelo no Colab em menos de 10 minutos.",
+    "semester": "2026.1",
+    "title": "Detector de Monstros de Ragnarok Online - Visão Computacional com YOLOv8",
+    "partner": "Projeto Pessoal",
+    "description": "<strong>Sobre o Projeto:</strong> Um modelo de detecção de objetos treinado para reconhecer monstros de Ragnarok Online em tempo real, desenhando uma caixa em cada criatura com a confiança da detecção. O jogo marcou a minha infância, e o projeto nasceu para colocar em prática o que eu estava estudando sobre detecção de objetos.<br><br><strong>Como foi feito:</strong><br>1. Coleta de mais de 100 capturas de tela do jogo, com monstros em mapas, iluminações e posições diferentes<br>2. Anotação manual de cada criatura com bounding boxes no Roboflow<br>3. Treinamento do YOLOv8 nano, o menor modelo da família YOLO, em GPU no Google Colab, em menos de 10 minutos<br>4. Detecção em tempo real sobre o jogo rodando<br><br><strong>Resultado:</strong> Mesmo com um dataset pequeno e um modelo tão leve, a precisão superou as expectativas, mostrando que dados bem anotados importam mais do que a quantidade.",
+    "authors": "Fábio Hiroshi",
+    "technologies": [
+      "Python",
+      "YOLOv8",
+      "Ultralytics",
+      "Roboflow",
+      "Google Colab",
+      "Visão Computacional"
+    ],
+    "github": "",
+    "image_url": "/images/ragnarok-yolo.jpg",
+    "video_url": "/videos/ragnarok-yolo.mp4",
+    "alt": "Detector de monstros de Ragnarok Online marcando criaturas com bounding boxes",
+    "status": "Finalizado",
+    "contributions": "<strong>Dataset Próprio:</strong> Montei o dataset do zero, capturando mais de 100 telas do jogo em situações variadas e anotando manualmente cada monstro com bounding boxes no Roboflow.<br><br><strong>Treinamento:</strong> Treinei o YOLOv8 nano em GPU no Google Colab, escolhendo o menor modelo da família para que a detecção rodasse em tempo real.<br><br><strong>Detecção em Tempo Real:</strong> Coloquei o modelo para rodar sobre o jogo ao vivo, desenhando as caixas e a confiança de cada detecção na tela.",
+    "hard_skills": [
+      "Python",
+      "Visão Computacional",
+      "Detecção de Objetos",
+      "YOLOv8",
+      "Anotação de Dados"
+    ],
+    "soft_skills": [
+      "<strong>Qualidade dos Dados:</strong> Anotar cada imagem à mão me ensinou que um dataset pequeno e bem anotado vale mais do que um grande e descuidado, e isso apareceu direto na precisão do modelo.<br>",
+      "<strong>Aprender Construindo:</strong> Escolhi um projeto ligado a algo de que gosto para praticar o que estava estudando, o que manteve a motivação em todas as etapas, da coleta ao modelo rodando.<br>"
+    ]
   }
 ];

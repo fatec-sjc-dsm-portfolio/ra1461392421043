@@ -46,5 +46,5 @@ export interface Project {
   order?: number;
   metrics?: ProjectMetric[];
   metricsNote?: string;
-  demo?: 'extraction' | 'trace' | 'chat' | 'evals';
+  demo?: 'extraction' | 'trace' | 'chat' | 'evals' | 'detect';
 }

@@ -143,5 +143,20 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       "<strong>Measured Decisions:</strong> Instead of sending everything to the LLM, I tried simpler approaches where they were enough, like the intent classifier, and measured its precision on a separate set of messages before using it in production.<br>",
       "<strong>Teamwork:</strong> I worked with the team in a monorepo with commit, pull request and code review conventions, documenting the architecture, the data model and the user manual for whoever comes next.<br>"
     ]
+  },
+  "15": {
+    "shortTitle": "Ragnarok monster detector",
+    "kicker": "COMPUTER VISION",
+    "summary": "A YOLOv8 nano model trained to recognize Ragnarok Online monsters in real time. I built the dataset from scratch, with 100+ game screenshots hand-annotated in Roboflow, and trained the model on Colab in under 10 minutes.",
+    "title": "Ragnarok Online Monster Detector - Computer Vision with YOLOv8",
+    "partner": "Personal Project",
+    "status": "Completed",
+    "alt": "Ragnarok Online monster detector drawing bounding boxes around creatures",
+    "description": "<strong>About the Project:</strong> An object detection model trained to recognize Ragnarok Online monsters in real time, drawing a box around each creature with the detection's confidence. The game shaped my childhood, and the project came from wanting to put what I was studying about object detection into practice.<br><br><strong>How it was built:</strong><br>1. Collected 100+ screenshots of the game with monsters in different maps, lighting and positions<br>2. Hand-annotated every creature with bounding boxes in Roboflow<br>3. Trained YOLOv8 nano, the smallest model in the YOLO family, on a GPU in Google Colab, in under 10 minutes<br>4. Ran detection in real time over the live game<br><br><strong>Result:</strong> Even with a small dataset and such a light model, the accuracy beat my expectations, showing that well-annotated data matters more than quantity.",
+    "contributions": "<strong>Own Dataset:</strong> I built the dataset from scratch, capturing 100+ game screens in varied situations and hand-annotating every monster with bounding boxes in Roboflow.<br><br><strong>Training:</strong> I trained YOLOv8 nano on a GPU in Google Colab, picking the smallest model in the family so detection could run in real time.<br><br><strong>Real-Time Detection:</strong> I ran the model over the live game, drawing each detection's box and confidence on screen.",
+    "soft_skills": [
+      "<strong>Data Quality:</strong> Annotating every image by hand taught me that a small, well-annotated dataset beats a large, careless one, and it showed directly in the model's accuracy.<br>",
+      "<strong>Learning by Building:</strong> I picked a project tied to something I love to practice what I was studying, which kept me motivated through every step, from data collection to the model running.<br>"
+    ]
   }
 };
