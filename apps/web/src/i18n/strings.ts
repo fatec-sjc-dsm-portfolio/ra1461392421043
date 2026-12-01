@@ -108,7 +108,8 @@ const pt = {
     title: 'Trajetória',
     label: 'experiência e formação',
     steps: [
-      { when: '2026 — hoje', title: 'AI Engineer', org: 'Tecsus', text: 'Construo sistemas com LLMs em produção: agentes e orquestração de modelos, extração estruturada de dados, <b>harness engineering</b>, avaliações e observabilidade, com back-end em Python e FastAPI.', now: true },
+      { when: '2026 — hoje', title: 'AI Engineer', org: 'AINA · saúde digital', text: 'Construo um assistente de saúde <b>multiagente no WhatsApp</b> com LangGraph, FastAPI e Gemini: guardrails determinísticos para os agentes, avaliações com chamadas reais de LLM e observabilidade com Langfuse.', now: true },
+      { when: '2026', title: 'Estagiário de Desenvolvimento (IA)', org: 'Tecsus', text: 'Pipeline de extração estruturada de faturas com Gemini API, reduzindo em cerca de 80% o processamento manual.' },
       { when: '2024 — 2026', title: 'Desenvolvimento de Software Multiplataforma', org: 'FATEC', text: '' },
       { when: '2022 — 2023', title: 'Desenvolvedor de Software Jr', org: 'Cati.jr · empresa júnior', text: 'Aplicações web para clientes, modelagem de bancos relacionais e deploy na AWS.' },
       { when: '2021 — 2023', title: 'Engenharia de Produção', org: 'UFSCar', text: '' },
@@ -237,7 +238,8 @@ const en: Strings = {
     title: 'Journey',
     label: 'experience and education',
     steps: [
-      { when: '2026 — now', title: 'AI Engineer', org: 'Tecsus', text: 'I build LLM systems in production: agents and model orchestration, structured data extraction, <b>harness engineering</b>, evaluations and observability, with Python and FastAPI back ends.', now: true },
+      { when: '2026 — now', title: 'AI Engineer', org: 'AINA · digital health', text: 'I build a <b>multi-agent health assistant on WhatsApp</b> with LangGraph, FastAPI and Gemini: deterministic guardrails for the agents, evaluations with real LLM calls and observability with Langfuse.', now: true },
+      { when: '2026', title: 'AI Development Intern', org: 'Tecsus', text: 'Structured invoice extraction pipeline with the Gemini API, cutting manual processing by roughly 80%.' },
       { when: '2024 — 2026', title: 'Multiplatform Software Development', org: 'FATEC', text: '' },
       { when: '2022 — 2023', title: 'Junior Software Developer', org: 'Cati.jr · junior enterprise', text: 'Web applications for clients, relational database modeling and deployment on AWS.' },
       { when: '2021 — 2023', title: 'Production Engineering', org: 'UFSCar', text: '' },
